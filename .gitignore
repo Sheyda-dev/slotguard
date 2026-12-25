@@ -1,0 +1,7 @@
+build/
+*.o
+*.elf
+*.gcda
+*.gcno
+__pycache__/
+qemu.log

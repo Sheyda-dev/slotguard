@@ -1,0 +1,14 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi qemu-system-arm
+      - run: make all test sanitize
+      - run: make build/slotguard.elf
+      - run: |
+          timeout 30 qemu-system-arm -M mps2-an385 -nographic -kernel build/slotguard.elf > qemu.log || true
+          cat qemu.log
+          grep -q done qemu.log
